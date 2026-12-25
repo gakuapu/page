@@ -15,7 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>野球シム｜無料で遊べるブラウザ野球シミュレーションゲーム</title>
   <meta name="description" content="
-    無料・ダウンロード不要で遊べる野球シミュレーションゲーム「野球シム」。高校野球部を運営する「野球部シム」と、プロ野球チームを運営する「球団シム」の2つのゲームをブラウザで楽しめます。モバイルにも対応
+    無料・ダウンロード不要で遊べる野球シミュレーションゲーム「野球シム」。高校野球部を運営する「野球部シム」と、プロ野球チームを運営する「球団シム」、投手として投球・配球し相手を抑える「投手シム」の3つのゲームをブラウザで楽しめます。モバイルにも対応
     ">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
@@ -365,6 +365,14 @@
       </a>
       <div class="gh"><button class="btn sm" data-howto="kyudan">? 遊び方</button></div>
     </div>
+    <div class="game">
+      <a class="gl" href="closer-sim.html">
+        <div class="gt"><span class="gn">投手シム</span><span class="tg b" id="save-toushu" hidden>セーブあり</span><span
+            class="go" aria-hidden="true">›</span></div>
+        <div class="sub">クローザー編 ・ 抑え投手シミュレーション</div>
+      </a>
+      <div class="gh"><button class="btn sm" data-howto="toushu">? 遊び方</button></div>
+    </div>
   </div>
   <div id="modal" hidden></div>
   <!-- 遊び方の本文:各ゲームのトップの「? 遊び方」と同じ内容 -->
@@ -452,13 +460,70 @@
       <li>「新規ゲーム」は、確認のあとに保存データを上書きして、最初から始めます(元には戻せません)。</li>
     </ul>
   </template>
+  <template id="howto-toushu">
+    <h4>ゲームの目的</h4>
+    <ul class="tips">
+      <li>あなたは9回表を任される抑え投手です。リードを守って3アウトを取れば、セーブ成功です。</li>
+    </ul>
+    <h4>3つのモード</h4>
+    <ul class="tips">
+      <li><b>1試合</b>:走者なしから1イニング。1点でも取られたら失敗です。</li>
+      <li><b>ポストシーズン</b>:同じ相手との4勝先取。セーブ成功が○、失敗が●です。各試合は走者なしの無失点が条件です。</li>
+      <li><b>フルシーズン</b>:50試合。1〜3点のリードで登板し、走者がいる場面もあります。追いつかれるか逆転されたら失敗です。</li>
+      <li>フルシーズンは40セーブ以上でセーブ王。10試合目以降は、失敗した時点で防御率4.00以上か成功率50%未満だと、クローザー降格(ゲームオーバー)です。</li>
+    </ul>
+    <h4>投手を作る</h4>
+    <ul class="tips">
+      <li>右投げか左投げを選びます。同じ利き腕の打者に有利です。</li>
+      <li>持ち球はストレートと変化球3つ。変化球は2つが抽選で決まり、残り1つを選びます。</li>
+      <li>最後に強化ポイント5つを、球速・制球・変化球に割り振ります。</li>
+    </ul>
+    <h4>投げ方</h4>
+    <ul class="tips">
+      <li>ゾーン周辺をタップして狙いを決め、ドラッグで微調整して、球種ボタンで投げます。</li>
+      <li>制球が低いほど狙いからずれやすく、失投になることもあります。</li>
+      <li>半透明の円は、変化球の「曲がる前の球筋」です。打者はこれを見て振るかを決めます。</li>
+    </ul>
+    <h4>打者の見方</h4>
+    <ul class="tips">
+      <li>ゾーンの緑は打者の苦手、赤は得意なコースです。</li>
+      <li>打者の足元のアイコンから、ヒントとレポート(能力と打撃傾向)を確認できます。</li>
+      <li>選球が高い打者ほど、変化球を見極めます。</li>
+    </ul>
+    <h4>コースの基本</h4>
+    <ul class="tips">
+      <li>ストレートは高め、落ちる球とカーブは低めが効果的です。</li>
+      <li>スライダー系は外角、シュート・ツーシームは内角が効果的です。</li>
+      <li>真ん中の甘い球は打たれます。低めはゴロ(併殺も)、高めはフライ(犠牲フライに注意)が増えます。</li>
+    </ul>
+    <h4>配球の組み立て</h4>
+    <ul class="tips">
+      <li>速い球と遅い球の緩急、内角を見せてからの外角が有効です。</li>
+      <li>直前の球と同じ球筋から別の変化をする球や、逆方向に曲がる球も効きます。</li>
+      <li>同じ球種・コースを続けると、打者が慣れて配球を読みます。</li>
+      <li>ポストシーズンでは、打者が前の打席や試合の配球を覚えています。</li>
+    </ul>
+    <h4>成績</h4>
+    <ul class="tips">
+      <li>試合後に防御率と奪三振を表示します。ポストシーズンとフルシーズンは通算です。</li>
+      <li>エラーによる失点も防御率に含みます。登板前からいた走者の得点は含みません。</li>
+    </ul>
+    <h4>データの保存</h4>
+    <ul class="tips">
+      <li>保存されるのはフルシーズンだけです。登板の開始時と終了時に、ブラウザの中へ自動で保存されます。</li>
+      <li>試合後の「セーブして終了」でトップへ戻り、「続きから」で再開できます。</li>
+      <li>保存先は、この端末のこのブラウザの中だけです。ブラウザのデータを消したり、プライベートブラウズで遊んだりすると、消えることがあります。</li>
+      <li>試合の途中で閉じた場合は、その試合を最初からやり直します。</li>
+      <li>新しいシーズンを始めると上書きされ、シーズンが終わると消えます。元には戻せません。</li>
+    </ul>
+  </template>
   <script>
     // 各ゲームのセーブがあるときは、「セーブあり」と出す(各ゲームと同じブラウザの保存先を見るだけで、何も書き込まない)
-    [['save-yakyubu', 'yakyubu_sim_v1'], ['save-kyudan', 'proGM5']].forEach(function (p) {
+    [['save-yakyubu', 'yakyubu_sim_v1'], ['save-kyudan', 'proGM5'], ['save-toushu', 'toushu-closer-season-v1']].forEach(function (p) {
       try { if (localStorage.getItem(p[1]) !== null) document.getElementById(p[0]).hidden = false; } catch (e) { }
     });
     // 遊び方のシート(ゲームのトップと同じ形)
-    var TITLES = { yakyubu: '野球部シムの遊び方', kyudan: '球団シムの遊び方' }, modal = document.getElementById('modal'), opener = null;
+    var TITLES = { yakyubu: '野球部シムの遊び方', kyudan: '球団シムの遊び方', toushu: '投手シムの遊び方' }, modal = document.getElementById('modal'), opener = null;
     function openHowto(key, btn) {
       var t = document.getElementById('howto-' + key); if (!t) return;
       modal.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="row between"><h3 id="mt">' + TITLES[key] + '</h3><button class="info" data-close aria-label="閉じる">✕</button></div><div>' + t.innerHTML + '</div><button class="btn" data-close style="margin-top:14px">閉じる</button></div>';
